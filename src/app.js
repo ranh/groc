@@ -59,7 +59,9 @@ function stopRecording() {
   micBtn.classList.remove('active');
   interimEl.textContent = '';
   interimEl.classList.add('hidden');
-  if (engine) { engine.stop(); engine = null; }
+  const e = engine;
+  engine = null;
+  if (e) e.stop();
 }
 
 micBtn.addEventListener('click', () => {

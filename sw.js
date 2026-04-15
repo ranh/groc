@@ -32,7 +32,9 @@ self.addEventListener('fetch', e => {
   e.respondWith(
     caches.match(e.request).then(cached => {
       if (cached) return cached;
-      return fetch(e.request).catch(() => caches.match('/index.html'));
+      return fetch(e.request).catch(() => {
+        if (e.request.mode === 'navigate') return caches.match('/index.html');
+      });
     })
   );
 });

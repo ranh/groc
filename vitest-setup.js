@@ -1,5 +1,3 @@
-import { JSDOM } from 'jsdom';
-
 // Ensure jsdom's localStorage is properly initialized
 // In jsdom 2, the window.localStorage is a proper Storage object
 if (typeof window !== 'undefined') {
