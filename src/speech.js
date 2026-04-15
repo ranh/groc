@@ -18,6 +18,7 @@ export class SpeechEngine {
   }
 
   start() {
+    if (this._active) return;
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) {
       alert('Speech recognition is not supported in this browser.\nTry Chrome or Safari.');
